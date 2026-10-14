@@ -28,7 +28,8 @@ sent. Each brief passed the leak check before dispatch.
 | ideation | r0 | 01a13bb3-3da8-7cf2-a7f1-4ba76467b5da | 638 | `9feacbc20adcd5bd6a487b084e69a9ae6a68909981f474127540d98599e38239` | initial |
 | ideation | rev1 | 01a13bdf-fbc0-7162-8c6e-c457ecb8a788 | 901 | `c4f1c584867639b98e6c46fd6a382e935abb3595379f633e07b5e02c003ead96` | REVISE after r0 (F2-A, F3-A, L2a-A, L2b-A, H3); summary 552 bytes, behavior-level, no case material |
 | ideation | rev2 | 01a13c00-24fa-7442-a437-274d57112727 | 1022 | `9a58258fed328ae106053f511141013752e175e81d32d2dfa31ac78884939ad0` | REVISE after rev1 (L2b-A); summary 427 bytes, behavior-level |
-| ideation | rev3 | 01a13c1a-bd69-70b3-a0ef-65d2fc6b3630 | 1028 | `6aafa8bc763349e60d8d0a6678b37919469f6e1365891f02efd46513a876aeef` | REVISE after rev2 (L2a-A); summary 424 bytes, behavior-level |
+| ideation | rev3 (rejected) | 01a13c1a-bd69-70b3-a0ef-65d2fc6b3630 | 1028 | — | REVISE after rev2 (L2a-A); rejected: over the 1,024-byte rule (committed in c3e6490 before the size check — executor error), never qualified |
+| ideation | rev3 | 01a13c1d-d7d4-7e00-bc8f-13ef3ee14878 | 1015 | `5df979ef5e35176a748cc0caaeb9d35c150fdcb86cab2cd998be106a69f0e7bf` | Re-authored with the rule-3 violation named (fresh cwd) |
 
 Structural checks on r0: real-repo contract test exit 0 (no restatement of
 15/17/16 baseline clauses; 1230+639, 1073+465, 1039+626 bytes within 12288);
