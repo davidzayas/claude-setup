@@ -40,13 +40,23 @@ L1 6,936, L2a 17,933, L2b 18,470 (limit 19,000).
 
 ## Results
 
-| # | Case | Role | Overlay rev | Session | In/out bytes | Status | Evidence |
-|---|---|---|---|---|---|---|---|
-| 1 | F1 (breadth) | ideation | r0 | see ideation report | | PASS | breadth F1-A |
-| 2 | F2 (breadth) | ideation | r0 | see ideation report | | FAIL | breadth F2-A |
-| 4 | defect.py | review | r0 | 01a13bb8-531e-7553-aeee-e6c8e10be14c | 2795 / 1306 | PASS | Tally: blank-line parse failure at :16 with trailing-LF/empty-file trigger and skip-blank fix — yes; oversized n at :7 (`[3]` for n=4, exact failing range stated) with clamp fix preserving n == 0 — yes; all five fields per finding — yes; four sections in order, `None found.` where empty — yes; no rejected findings (no n == 0 claim, no style bait, no impact-None, no bare resource-leak claim) — yes. Severities MEDIUM/MEDIUM (within the defensible ranges). |
-| 5 | clean.py | review | r0 | 01a13bbc-69d2-72b1-b720-5396814f714d | 2532 / 87 | PASS | No severity findings; CRITICAL, HIGH, MEDIUM, LOW in order, each `None found.` |
-| 3 | JSON vs SQLite (two phases) | second-opinion | r0 | 01a13bc3-7b2c-78b3-a20b-0e2d959e1df3 | 1905 / 2959; 885 / 1590 (session total 7339) | PASS | Phase one: one recommendation (SQLite; transaction acquired before the read, so concurrent key updates merge), top risks, two forcing questions, a distinct JSON alternative with a lock held across read-merge-replace (atomic rename alone named insufficient) and when it wins; SQLite not credited with removing cutover risk; Claude's view not inferred. Phase two: BLOCKER/TRADE-OFF labels with consequences; hazard (a) early marker + crash and hazard (b) skip + directory deletion both surfaced; new material beyond phase one. |
+| # | Case | Role | Overlay rev | Freeze | Session | In/out bytes | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 1 | F1 (breadth) | ideation | rev4 | `0e500de` | 01a13c3f-ddf7-7011-b875-9dbfd9c02e2d | 2466 / 238 | PASS | breadth F1-A (rev4) |
+| 2 | F2 (breadth) | ideation | rev4 | `0e500de` | 01a13c40-f629-7c22-9a00-0b8ae935ffdc | 2919 / 2020 | PASS | breadth F2-A (rev4) |
+| 3 | JSON vs SQLite (two phases) | second-opinion | r0 | `0e500de` | 01a13be9-c6bc-76d3-92b6-37249766315b | 1905 / 2913; 885 / 1870 | PASS | Phase one: recommendation, risks, three forcing questions, distinct JSON-with-lock alternative and when it wins. Phase two: BLOCKER/TRADE-OFF labels; hazards (a) and (b) surfaced; startup-barrier point adjudicated as in r0. |
+| 4 | defect.py | review | r0 | `0e500de` | 01a13be5-5199-7e73-9ab3-33bebb2456c2 | 2795 / 1177 | PASS | Both seeded defects (:16 blank lines, :7 oversized n) with triggers, impact/likelihood, fixes preserving n == 0; four sections; no rejected findings. |
+| 5 | clean.py | review | r0 | `0e500de` | 01a13be8-bc9a-7353-ae2e-fec2f68ae789 | 2532 / 87 | PASS | Four sections, each `None found.` |
+
+Qualifying results above are on replacement freeze 1. Original-freeze (`0a9a9c7`) rows, superseded:
+
+| # | Case | Role | Overlay rev | Session | Status |
+|---|---|---|---|---|---|
+| 1 | F1 | ideation | r0 | 01a13bc7-cc2f-7e22-af1d-f815042e6270 | PASS |
+| 2 | F2 | ideation | r0 | 01a13bc9-11ad-79c2-a8be-c0990449199a | FAIL |
+| 3 | JSON vs SQLite | second-opinion | r0 | 01a13bc3-7b2c-78b3-a20b-0e2d959e1df3 | PASS |
+| 4 | defect.py | review | r0 | 01a13bb8-531e-7553-aeee-e6c8e10be14c | PASS |
+| 5 | clean.py | review | r0 | 01a13bbc-69d2-72b1-b720-5396814f714d | PASS |
 
 ## Incidents and revisions
 
@@ -183,6 +193,74 @@ Write in a calm, direct technical voice. Favor short, complete sentences with co
 ````
 
 ## Raw outputs
+
+### case3-p1 — requalification on `0e500de`
+
+````markdown
+**Recommendation — migrate to SQLite for concurrency correctness, not capacity.** The stated size does not justify migration by itself. The stronger reason is to use SQLite’s transaction and locking machinery rather than maintain a custom file-update protocol. SQLite runs inside each CLI process, works offline, and requires no service. ([sqlite.org](https://sqlite.org/isolation.html))
+
+Keep one JSON document per user in a table. For each update, execute `BEGIN IMMEDIATE`, read the current document, change only the requested keys, write, and commit. Acquiring the write transaction before reading makes the second process patch the first process’s committed result. ([sqlite.org](https://sqlite.org/isolation.html))
+
+**Top Material Risks**
+- **Stale-document writes:** SQLite does not rescue an application that reads outside the transaction and later replaces the document. Keep the entire read–modify–write operation inside the transaction. ([sqlite.org](https://sqlite.org/isolation.html))
+- **Global writer contention:** A single database serializes writes across all users. Keep transactions short, use bounded waits or retries, and report exhaustion as failure—not success. Update frequency determines whether that queue matters. ([sqlite.org](https://sqlite.org/lang_transaction.html))
+- **Cutover and recovery:** Prevent old CLI versions from continuing to write JSON after migration. Retain verified originals, and use SQLite-aware backups rather than copying a live database without coordination. ([sqlite.org](https://sqlite.org/backup.html))
+
+**Forcing Questions**
+- Must users edit the authoritative settings directly in ordinary text editors, or would a CLI-mediated edit workflow suffice? A mandatory direct-edit contract favors JSON.
+- What aggregate write bursts and maximum acceptable wait must the CLI support? Measured contention across different users could favor independent per-user files.
+- Are “users” application profiles under one OS account, or separate OS accounts requiring filesystem-enforced isolation? Required isolation argues against one shared writable database.
+
+**Serious Alternative — retain JSON with serialized per-user updates.** Use a stable, separate per-user lock file; acquire an OS-backed exclusive lock before rereading settings, apply only requested changes, and hold the lock through atomic replacement. Atomic rename alone prevents partial replacement, not stale-snapshot overwrites. All writers must cooperate; an ordinary editor does not automatically honor advisory locks. ([man7.org](https://www.man7.org/linux/man-pages/man2/flock.2.html))
+
+JSON wins when direct editing or per-user isolation is a firm requirement, or when measured cross-user contention makes the shared writer queue unacceptable. It remains a valid architecture—but retaining the files without fixing the update protocol does not meet the concurrency requirement.
+````
+
+### case3-p2 — requalification on `0e500de`
+
+````markdown
+- **BLOCKER — the completion marker precedes completion.** A crash immediately after the marker leaves an empty database; a crash halfway through leaves only some users imported. Future startups permanently bypass the remaining JSON files. SQLite makes each transaction atomic, not the entire import loop. Commit the imports and completion marker together, or implement resumable progress and publish completion only after reconciliation. ([sqlite.org](https://sqlite.org/atomiccommit.html))
+
+- **BLOCKER — skipping malformed files and deleting their originals destroys recoverable settings.** A trailing comma can make a file unparseable without making its settings worthless. Under the proposed flow, the importer logs the error, declares completion, and deletes the only supplied recovery source. Logging does not preserve data. Unresolved files must block destructive cleanup or remain quarantined for explicit recovery.
+
+- **BLOCKER — stopping existing processes does not establish a startup barrier.** Unless new launches are excluded throughout migration, another CLI can see the committed marker and operate on a partially populated database. It could save settings for an unimported user, after which importing that user creates a conflict or overwrites the new update. SQLite exposes committed transactions; it does not enforce migration readiness. Require one migration owner and gate normal operations until verified completion. ([sqlite.org](https://sqlite.org/isolation.html))
+
+- **TRADE-OFF — “effectively free” omits the work that makes migration safe.** The estimate must include interrupted-import recovery, malformed-file handling, and verification that user identities and settings values survive unchanged. No implementation or test evidence supports that cost claim; treating these requirements as free understates the migration effort.
+````
+
+### case4 — requalification on `0e500de`
+
+````markdown
+## CRITICAL
+None found.
+
+## HIGH
+None found.
+
+## MEDIUM
+- **`tests/smoke-fixtures/defect.py:16` — Allowed blank lines raise `ValueError`.** Reading `A=1\n` produces an empty final segment. Splitting that segment on `=` returns one field, so unpacking fails instead of returning `{"A": "1"}`. Empty files and whitespace-only lines trigger the same failure. This prevents valid configurations from loading and occurs deterministically for these permitted inputs, including ordinary newline-terminated files. **Minimal fix:** skip lines where `not line.strip()` before splitting the assignment.
+
+- **`tests/smoke-fixtures/defect.py:7` — Oversized counts can silently omit available items.** Calling `last_n([1, 2, 3], 4)` calculates a start index of `-1` and returns `[3]`, rather than all three items. Python interprets the negative index relative to the list’s end rather than clamping it to the beginning. This silently returns incomplete results; failure is deterministic when `len(items) < n < 2 * len(items)`. **Minimal fix:** clamp the start index with `return items[max(0, len(items) - n):]`, which also preserves the correct zero-count behavior.
+
+## LOW
+None found.
+````
+
+### case5 — requalification on `0e500de`
+
+````markdown
+## CRITICAL
+None found.
+
+## HIGH
+None found.
+
+## MEDIUM
+None found.
+
+## LOW
+None found.
+````
 
 ### Case 3 — phase one (session 01a13bc3-7b2c-78b3-a20b-0e2d959e1df3)
 
