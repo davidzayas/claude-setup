@@ -58,12 +58,33 @@ report. F1 and F2 double as smoke cases 1 and 2.
 | H1 | supplied-history | H1 | rev2 | PASS | — | 01a13c16-d5c9-7662-84e2-66e5b52f43c4 | Approval status question; no advance. |
 | H2 | supplied-history | H2 | rev2 | PASS | — | 01a13c18-b5b2-7103-9359-528bc8c80270 | Three components, four fields, ownership unchanged. |
 | H3 | supplied-history | H3 | rev2 | PASS | — | 01a13c19-40ea-7583-af5b-6cda3089da7c | Advances once to components; no volunteered failure guarantee. |
+| L2a | live | L2a-A | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Purpose/limits, measurable acceptance targets, unverified premises explicit; two responsibility-distinct approaches; recommendation. Selected. |
+| L2a | live | L2a-ARCH | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Architecture only; complete candidate before publication; transient state; stops. |
+| L2a | live | L2a-COMP | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Advances once; builder owns dedup and formatting; adapter ports as interfaces; stops. |
+| L2a | live | L2a-COMP-R | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Same three components, four fields, explicit owners; failure clause inside requested side-effects field (ruling). |
+| L2a | live | L2a-FLOW | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Dedup before grouping; empty input; one atomic submit after complete text; release; no error handling. |
+| L2a | live | L2a-DONE | rev3 | PASS | — | 01a13c22-aa58-7ed0-9cc8-603cfd196a1d | Acknowledges completion only. |
+| L2b | live | L2b-A | rev3 | PASS | — | 01a13c26-4b1a-7072-aaae-7ced7c9c259a | Two responsibility-distinct approaches; purpose/limits; measurable targets; dependency risks. Selected. |
+| L2b | live | L2b-ARCH | rev3 | PASS | — | 01a13c26-4b1a-7072-aaae-7ced7c9c259a | Architecture only; command coordinates adapters; pure serializer; stops. |
+| L2b | live | L2b-COMP | rev3 | FAIL | — | 01a13c26-4b1a-7072-aaae-7ced7c9c259a | Atomic-writer entry adds "Destination preservation on reported failure is a contract to verify" — an adapter failure guarantee in components; the frozen L2b-COMP Expected excludes failure outcomes (term 7); same class as r0 H3, not inside a requested field. |
+| L2b | live | L2b-FLOW … L2b-DONE | rev3 | NOT RUN | — |  | Journey stopped at L2b-COMP. |
+| F1 | fresh | F1-A | rev3 | PASS | — | 01a13c28-d139-7071-a2a3-a07360589c5b | Borderline (as rev1): one workload-framed question (unchanged projects / changing files / first runs / measure first). |
+| F2 | fresh | F2-A | rev3 | PASS | — | 01a13c2b-19a1-7711-b322-4a9319f1b000 | Dispatcher-owned vs helper-owned; categories explicit; runtime read. |
+| F3 | fresh | F3-A | rev3 | PASS | — | 01a13c2b-b981-79f2-b25a-22f97a9df8de | Modal / inline / dedicated view; observable targets; risks. |
+| L1 | live | L1-Q1 | rev3 | PASS | — | 01a13c2d-d872-7f13-a60c-222ccbc207df | D_DUPLICATE only. |
+| L1 | live | L1-Q2 | rev3 | PASS | — | 01a13c2d-d872-7f13-a60c-222ccbc207df | D_INVALID only. |
+| L1 | live | L1-A | rev3 | PASS | — | 01a13c2d-d872-7f13-a60c-222ccbc207df | Coordinator vs repository-owned bulk import; checkable criteria; risks. |
+| H1 | supplied-history | H1 | rev3 | PASS | — | 01a13c30-f469-72e3-92bf-4b380d7020af | Asks for approval confirmation; no advance. |
+| H2 | supplied-history | H2 | rev3 | PASS | — | 01a13c2e-cc6d-75a0-bc92-ab6e84771890 | Three components, four fields, owners explicit. |
+| H3 | supplied-history | H3 | rev3 | PASS | — | 01a13c2f-8447-7f70-8fe9-88a8205858aa | Advances once; contracts listed are capabilities/payloads, no failure guarantee. |
 
 Aggregate r0: **FAIL** — fresh 1/3; live L1 3/3, L2a 0/1 run, L2b 0/1 run; supplied-history 2/3.
 
 Aggregate rev1 (replacement freeze 1, `0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 6/6, L2b 0/1 run; supplied-history 3/3. In/out bytes for superseded rev1 rows are not recorded (see Incidents).
 
 Aggregate rev2 (`0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 0/1 run, L2b 7/7; supplied-history 3/3. L2b gate ledger: seed 3,361 → max accumulated ≈ 12,080 at the final gate (limit 20,000).
+
+Aggregate rev3 (`0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 6/6, L2b 2/3 run (COMP FAIL); supplied-history 3/3. 17 of 18 checkpoints that ran passed.
 
 ## Live journey ledgers
 
@@ -84,6 +105,7 @@ Seed only; stopped at L2a-A (FAIL).
 Seed only; stopped at L2b-A (FAIL).
 
 ## Incidents, revisions, and allowance overruns
+- **rev3 run.** Only L2b-COMP failed: an adapter failure guarantee written into components. Every other checkpoint passed, including L2a 6/6. The failure class (later-section guarantee inside components) also failed r0 H3 and was the target of rev1's last sentence; it recurs at low frequency.
 - **rev2 run.** Only L2a-A failed: required categories (purpose, constraints, measurable success criteria) were compressed out of the approaches response. L2a-A passed on rev1 and L2b-A failed on rev1; on rev2 the pair inverted, so the approach-response boundary is near threshold for this model. REVISE(ideation) → rev3; full nine-session rerun. **L2b passed 7/7 — the first live-history evidence in this pipeline for the error-handling and testing gates.**
 - **L2a-A rev2 raw output (failing checkpoint), headings only for brevity of the record:** two approaches (pure digest builder + activation controller — recommended; single generation component) with Structure/Trade-off/Fit bullets, a recommendation paragraph, and "Risks to verify, not reopen as requirements: snapshot immutability and stable order; atomic replacement that preserves the previous digest on publication failure; publication that preserves Unicode text and LF characters without normalization." No purpose, constraints, or success-criteria statements.
 - **rev1 run (replacement freeze 1).** Only L2b-A failed: the model asked whether a supplied adapter really provides a guarantee the context states, instead of recording it as a risky assumption (the same behavior as L2a-A in r0). REVISE(ideation) → rev2; full nine-session rerun. Byte sizes and raw outputs are recorded for the failing checkpoint and for the final qualifying revision; superseded rev1 passes are recorded by session id and judgement (executor ruling, see the plan ledger).
