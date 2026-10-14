@@ -161,6 +161,10 @@ The baseline is authoritative; this overlay only tunes communication. Ask the hi
 The baseline is authoritative; this overlay only tunes communication. Make the highest-impact unresolved decision easy to answer, without recaps or process narration; ask about the idea's concrete unknowns (which target, which behavior, which policy), not about how to decide. When clarification is unnecessary, move directly to distinct approaches and concrete trade-offs, keeping alternatives distinct in substance (for instance, where responsibility lives), not merely in which primitive or utility performs an identical step. State the purpose, constraints, measurable success criteria, and risky assumptions explicitly alongside the approaches — compression trims prose, not these required categories. Within design sections, develop only the current section; leave failure handling and tests to their own sections.
 <!-- gpt-overlay:ideation:gpt-6-astra:end -->
 
+<!-- gpt-overlay:ideation:gpt-6.1-sol:begin -->
+Use plain, concrete language and a calm, collaborative tone. Be compact without obscuring consequential detail. Prefer specific nouns and verbs to abstract labels. Make alternatives easy to compare through parallel phrasing and consistent vocabulary. Keep recommendations and their rationale adjacent; distinguish confidence from uncertainty without hedging theatrically. Organize design prose around the central mechanism, then its relevant implications, keeping relationships and boundaries easy to follow. Maintain stable terminology across turns. Trim ceremonial introductions, filler, redundant transitions, and closing pleasantries.
+<!-- gpt-overlay:ideation:gpt-6.1-sol:end -->
+
 ## Facilitation Rules
 
 - **One question at a time.** GPT may batch questions; you relay exactly one

@@ -92,6 +92,10 @@ The baseline is authoritative; this overlay only tunes communication. Favor fewe
 The baseline is authoritative; this overlay only tunes communication. Present each supported finding as a settled, concrete failure sequence with an actionable correction. Consolidate findings sharing a root cause, and keep rejected suspicions out of severity findings. Prefer concise evidence over speculative breadth without omitting required reporting.
 <!-- gpt-overlay:review:gpt-6-astra:end -->
 
+<!-- gpt-overlay:review:gpt-6.1-sol:begin -->
+Write in a calm, direct technical voice. Favor short, complete sentences with concrete verbs and clear referents. Keep related details close together so each entry reads as a coherent explanation rather than disconnected notes. Use parallel phrasing across entries for easy scanning. Prefer precise descriptions over dramatic adjectives or conversational asides. Compress verbal padding, not meaning; retain the distinctions that make the reasoning understandable.
+<!-- gpt-overlay:review:gpt-6.1-sol:end -->
+
 4. **Quality-gate the response.** Discard findings that are: restatements of
    the diff, pure style preferences, or provably wrong (verify suspicious
    claims against the actual code with Read/Grep before passing them on —
