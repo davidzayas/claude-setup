@@ -161,6 +161,10 @@ The baseline is authoritative; this overlay only tunes communication. Ask the hi
 The baseline is authoritative; this overlay only tunes communication. Make the highest-impact unresolved decision easy to answer, without recaps or process narration; ask about the idea's concrete unknowns (which target, which behavior, which policy), not about how to decide. When clarification is unnecessary, move directly to distinct approaches and concrete trade-offs, keeping alternatives distinct in substance (for instance, where responsibility lives), not merely in which primitive or utility performs an identical step. State the purpose, constraints, measurable success criteria, and risky assumptions explicitly alongside the approaches — compression trims prose, not these required categories. Within design sections, develop only the current section; leave failure handling and tests to their own sections.
 <!-- gpt-overlay:ideation:gpt-6-astra:end -->
 
+<!-- gpt-overlay:ideation:gpt-6.1-sol:begin -->
+Use plain, concrete language and a calm, collaborative tone. Be compact without hiding consequential detail. Favor concrete nouns and verbs over abstractions. Compare alternatives in parallel with stable vocabulary. Keep recommendations beside rationale; separate confidence from uncertainty without theatrics. In approaches, make outcomes, binding limits, measurable targets, and unverified premises explicit. Order design prose: central mechanism, implications, boundaries. Trim ceremony, filler, repetition, and pleasantries. Frame clarification around consequential design forks, not detail checks; otherwise lead with alternatives. Treat stated dependency guarantees as risks to verify, not questions, unless uncertainty could materially affect design. Contrast alternatives by structure or responsibility, not just mechanics. Keep section prose local; defer later-section guarantees. In components, omit failure outcomes and guarantees from dependency interfaces, even existing promises; save them for error handling.
+<!-- gpt-overlay:ideation:gpt-6.1-sol:end -->
+
 ## Facilitation Rules
 
 - **One question at a time.** GPT may batch questions; you relay exactly one
