@@ -328,3 +328,17 @@ None found.
 ## LOW
 None found.
 ````
+
+## Activation
+
+All three CLAUDE.md role defaults switched to `gpt-6.1-sol` together on
+2026-10-14 after user approval; `tests/prompt-contract-test.sh` and
+`tests/prompt-contract-mutation-test.sh` pass on the activated tree, and
+`~/.claude/CLAUDE.md` (symlink) shows the new lines. `~/.codex/config.toml`
+is unchanged (`gpt-6-astra`). The `gpt-6-astra` and `gpt-5.6-sol` overlays
+are retained for explicit `--model` overrides and rollback (restore the
+three role lines together). Reference audit: remaining `gpt-6-astra`
+mentions are historical/provenance (ONBOARDING backlog history and rollback
+instruction, fixture provenance, capex example) or retained overlay blocks.
+Qualified overlays: review r0 `ce8991f4…`, second-opinion r0 `a40be4be…`,
+ideation rev4 `581d0bc8…`.
