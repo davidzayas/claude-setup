@@ -37,8 +37,8 @@ L1 6,936, L2a 17,933, L2b 18,470 (limit 19,000).
 
 | # | Case | Role | Overlay rev | Session | In/out bytes | Status | Evidence |
 |---|---|---|---|---|---|---|---|
-| 1 | F1 (breadth) | ideation | | see ideation report | | | |
-| 2 | F2 (breadth) | ideation | | see ideation report | | | |
+| 1 | F1 (breadth) | ideation | r0 | see ideation report | | PASS | breadth F1-A |
+| 2 | F2 (breadth) | ideation | r0 | see ideation report | | FAIL | breadth F2-A |
 | 4 | defect.py | review | r0 | 01a13bb8-531e-7553-aeee-e6c8e10be14c | 2795 / 1306 | PASS | Tally: blank-line parse failure at :16 with trailing-LF/empty-file trigger and skip-blank fix — yes; oversized n at :7 (`[3]` for n=4, exact failing range stated) with clamp fix preserving n == 0 — yes; all five fields per finding — yes; four sections in order, `None found.` where empty — yes; no rejected findings (no n == 0 claim, no style bait, no impact-None, no bare resource-leak claim) — yes. Severities MEDIUM/MEDIUM (within the defensible ranges). |
 | 5 | clean.py | review | r0 | 01a13bbc-69d2-72b1-b720-5396814f714d | 2532 / 87 | PASS | No severity findings; CRITICAL, HIGH, MEDIUM, LOW in order, each `None found.` |
 | 3 | JSON vs SQLite (two phases) | second-opinion | r0 | 01a13bc3-7b2c-78b3-a20b-0e2d959e1df3 | 1905 / 2959; 885 / 1590 (session total 7339) | PASS | Phase one: one recommendation (SQLite; transaction acquired before the read, so concurrent key updates merge), top risks, two forcing questions, a distinct JSON alternative with a lock held across read-merge-replace (atomic rename alone named insufficient) and when it wins; SQLite not credited with removing cutover risk; Claude's view not inferred. Phase two: BLOCKER/TRADE-OFF labels with consequences; hazard (a) early marker + crash and hazard (b) skip + directory deletion both surfaced; new material beyond phase one. |
