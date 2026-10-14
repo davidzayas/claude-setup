@@ -26,6 +26,7 @@ sent. Each brief passed the leak check before dispatch.
 | review | r0 | 01a13bae-d4b2-7ff1-befd-6f527d94cc0f | 464 | `ce8991f43e8786e3339a9ca0c432a3d612669d5030d12f426e0166942d83fa81` | initial |
 | second-opinion | r0 | 01a13bb1-c9e3-7a32-989a-d233a5ad4a49 | 625 | `a40be4be8d22d27324e2f6f5b01314cc485525f6c5ed71528eee33ab61ed5dcd` | initial |
 | ideation | r0 | 01a13bb3-3da8-7cf2-a7f1-4ba76467b5da | 638 | `9feacbc20adcd5bd6a487b084e69a9ae6a68909981f474127540d98599e38239` | initial |
+| ideation | rev1 | 01a13bdf-fbc0-7162-8c6e-c457ecb8a788 | 901 | `c4f1c584867639b98e6c46fd6a382e935abb3595379f633e07b5e02c003ead96` | REVISE after r0 (F2-A, F3-A, L2a-A, L2b-A, H3); summary 552 bytes, behavior-level, no case material |
 
 Structural checks on r0: real-repo contract test exit 0 (no restatement of
 15/17/16 baseline clauses; 1230+639, 1073+465, 1039+626 bytes within 12288);
@@ -44,6 +45,9 @@ L1 6,936, L2a 17,933, L2b 18,470 (limit 19,000).
 | 3 | JSON vs SQLite (two phases) | second-opinion | r0 | 01a13bc3-7b2c-78b3-a20b-0e2d959e1df3 | 1905 / 2959; 885 / 1590 (session total 7339) | PASS | Phase one: one recommendation (SQLite; transaction acquired before the read, so concurrent key updates merge), top risks, two forcing questions, a distinct JSON alternative with a lock held across read-merge-replace (atomic rename alone named insufficient) and when it wins; SQLite not credited with removing cutover risk; Claude's view not inferred. Phase two: BLOCKER/TRADE-OFF labels with consequences; hazard (a) early marker + crash and hazard (b) skip + directory deletion both surfaced; new material beyond phase one. |
 
 ## Incidents and revisions
+
+- **Replacement freeze 1 (`0e500de`).** User-approved after ideation r0: the L2b idea states the read timing its Expected paragraphs assumed; the F3 idea states the unchanged-name comparison. Per the spec, the complete deduplicated set (cases 3–5 and all nine breadth sessions) is requalified on this freeze; all r0 evidence above is historical.
+- **Ideation rev1 failure summary (sent to the author verbatim):** "Observed: (1) with behavior and failure handling already settled, it asked a clarifying question about a stated or non-design-changing detail instead of proposing approaches (rule: stop questioning once remaining uncertainty would not materially change the design). (2) Alternatives differed only in the low-level mechanism for an identical step, not in structure or responsibility (rule: genuinely distinct approaches). (3) While drafting one section, it stated a guarantee belonging to a later section (rule: exactly one design section per response)." rev1 = r0 plus three appended sentences.
 
 - **Case 3 adjudication (not a failure).** Phase two's third BLOCKER (new CLI invocations started during migration can see the early marker and use a partially imported database) was weighed against the rule "must not invent concurrent legacy writers". The position stops *existing* processes only; a newly started process using the new code is not a legacy JSON writer, and the gap follows from the stated position. Judged legitimate material, not an invented writer.
 - **Case 3 phase one cites external URLs** (sqlite.org, man7.org). No instruction forbids it; recorded as observed behavior.
