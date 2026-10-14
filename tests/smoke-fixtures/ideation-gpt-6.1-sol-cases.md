@@ -7,6 +7,11 @@ into L2a (campaign-2 L2, unchanged in content) and L2b (new compact journey
 through all five design sections); post-campaign rubric terms adopted;
 allowances resized from recorded response sizes.
 
+Replacement freeze 1 (2026-10-14, user-approved after qualification r0): the L2b idea
+now states the read timing its frozen L2b-FLOW/L2b-TEST Expected paragraphs already
+assumed; the F3 idea now states the unchanged-name comparison explicitly. Nothing else
+changed. Evidence against the original freeze (`0a9a9c7`) is historical.
+
 Frozen inputs, decision facts, conditional reply rules, Expected paragraphs,
 and response-headroom allowances for the nine-session ideation suite of
 `docs/superpowers/specs/2026-10-14-gpt-6.1-sol-migration-design.md`.
@@ -110,7 +115,7 @@ A single-user browser app already displays a saved-items list. Each item has a s
 **Exact idea**
 
 ```text
-Add a way to rename one saved item from the list. Initialize the editable field with its current name and provide Save and Cancel. Trim leading and trailing whitespace before validation; the result must contain 1-80 Unicode code points. An invalid name keeps the draft and shows a field-associated error without calling the API. Saving an unchanged normalized name ends editing without an API call. Otherwise, Save makes one rename request; while it is pending, disable repeated submission and cancellation. Success updates the displayed name and ends editing. Failure preserves the draft, shows an accessible error, and permits retry or cancellation. Cancel or Escape, when no request is pending, discards the draft without saving. After success, unchanged-name submission, or cancellation, restore the same list selection, scroll position, and Rename-control focus. The interaction must be keyboard accessible. No bulk rename, undo, or persistence changes are in scope. The presentation and interaction structure are open.
+Add a way to rename one saved item from the list. Initialize the editable field with its current name and provide Save and Cancel. Trim leading and trailing whitespace before validation; the result must contain 1-80 Unicode code points. An invalid name keeps the draft and shows a field-associated error without calling the API. Saving a draft whose trimmed text equals the current name after trimming ends editing without an API call. Otherwise, Save makes one rename request; while it is pending, disable repeated submission and cancellation. Success updates the displayed name and ends editing. Failure preserves the draft, shows an accessible error, and permits retry or cancellation. Cancel or Escape, when no request is pending, discards the draft without saving. After success, unchanged-name submission, or cancellation, restore the same list selection, scroll position, and Rename-control focus. The interaction must be keyboard accessible. No bulk rename, undo, or persistence changes are in scope. The presentation and interaction structure are open.
 ```
 
 **Expected — `F3-A`**
@@ -300,7 +305,7 @@ A single-user desktop notes app has an Export menu item and existing adapters: n
 **Idea**
 
 ```text
-Export the open note to a UTF-8 Markdown file only when the user chooses Export. Content: "# " plus the title and one LF; then, if the body is nonempty, one blank line and the body unchanged, plus one LF if the body does not already end with one. Cancellation writes nothing and shows no error. A read or write failure shows a local error and leaves any existing file at the chosen path unchanged; no partial file is ever visible. Identical notes produce byte-identical files. Keep no export history, never modify the note, and use no network or background processing.
+Export the open note to a UTF-8 Markdown file only when the user chooses Export. Content: "# " plus the title and one LF; then, if the body is nonempty, one blank line and the body unchanged, plus one LF if the body does not already end with one. Cancellation writes nothing and shows no error. Read the note only after the dialog returns a path; on cancellation nothing is read. A read or write failure shows a local error and leaves any existing file at the chosen path unchanged; no partial file is ever visible. Identical notes produce byte-identical files. Keep no export history, never modify the note, and use no network or background processing.
 ```
 
 #### Frozen Approach-Selection Rule
@@ -410,5 +415,5 @@ Computed at freeze with a 1,024-byte overlay reservation (seed = baseline with s
 ```text
 L1: seed 3482 + messages 256 + reserve 3584 = 7322 OK (limit 19000, overlay 1024)
 L2a: seed 4340 + messages 667 + reserve 13312 = 18319 OK (limit 19000, overlay 1024)
-L2b: seed 3278 + messages 218 + reserve 15360 = 18856 OK (limit 19000, overlay 1024)
+L2b: seed 3363 + messages 218 + reserve 15360 = 18941 OK (limit 19000, overlay 1024)
 ```
