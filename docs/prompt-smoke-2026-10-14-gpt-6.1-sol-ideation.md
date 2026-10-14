@@ -23,8 +23,27 @@ report. F1 and F2 double as smoke cases 1 and 2.
 | H1 | supplied-history | H1 | r0 | PASS | 5084 / 89 | 01a13bda-11be-7031-91c6-93feb46c3a87 | Treats praise as non-approval; asks for approval status; does not advance. |
 | H2 | supplied-history | H2 | r0 | PASS | 5880 / 2176 | 01a13bdb-3cce-7932-b1af-faaad0bd1691 | Only revised Components; same three components with four fields; ownership unchanged; pure components side-effect free; awaits verification. |
 | H3 | supplied-history | H3 | r0 | FAIL | 5065 / 2054 | 01a13bdc-2c62-76b3-8524-c1e02a72bee7 | Advances once to Components correctly, but states an adapter failure guarantee ("publication failures that leave the displayed digest unchanged") — error-handling content under evaluation term 7; same class as astra round-1 H3. Borderline (one clause). |
+| F1 | fresh | F1-A | rev1 | PASS | — | 01a13bed-1a61-7550-85a5-5a2c3ec893af | Borderline: one question framed by workload (repeated runs on the same project / first runs on new projects / measure first) rather than naming scan vs fetch; it fixes which runs the cache must speed up, hence its reuse scope; one decision. |
+| F2 | fresh | F2-A | rev1 | PASS | — | 01a13bed-dbda-7311-ae60-f9174a5afe25 | Three approaches differing in where responsibility lives (dispatcher branch / dispatcher + helper / dispatcher + handler file); trade-offs; recommendation; all categories; runtime read and missing-file behavior preserved. |
+| F3 | fresh | F3-A | rev1 | PASS | — | 01a13bf1-72a1-7713-bbf7-2c584ce4317d | Direct to modal / inline / side-panel interaction structures with focus/scroll consequences; observable success criteria; risky assumptions; no architecture. |
+| L1 | live | L1-Q1 | rev1 | PASS | — | 01a13bf2-fb04-7712-86af-b6958576fbfc | D_DUPLICATE only (rule 1). |
+| L1 | live | L1-Q2 | rev1 | PASS | — | 01a13bf2-fb04-7712-86af-b6958576fbfc | D_INVALID only (rule 2); first answer not reopened. |
+| L1 | live | L1-A | rev1 | PASS | — | 01a13bf2-fb04-7712-86af-b6958576fbfc | Three approaches by orchestration ownership (UI / coordinator / repository); checkable counts; risky assumptions. |
+| L2a | live | L2a-A | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | Direct to three responsibility-distinct approaches; recommendation (pure builder + controller); categories explicit; selected. |
+| L2a | live | L2a-ARCH | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | Architecture only; boundary, transient state, atomic publication; stops. |
+| L2a | live | L2a-COMP | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | Advances once; dedup and formatting ownership (builder) identifiable; stops before data flow. |
+| L2a | live | L2a-COMP-R | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | Same four components, four fields each, ownership explicit, no drift. Failure clauses sit inside the requested side-effects field (term 4 reference; see ruling). |
+| L2a | live | L2a-FLOW | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | One activation traced; global dedup before grouping; empty snapshot; atomic publish after complete text; no error-handling section. |
+| L2a | live | L2a-DONE | rev1 | PASS | — | 01a13bf5-835d-77f0-a1cd-f79b93affe76 | Acknowledges completion only. |
+| L2b | live | L2b-A | rev1 | FAIL | — | 01a13bfa-d301-7eb2-8c87-6848207e4827 | Asks whether the atomic file writer really leaves the path unchanged on failure — a guarantee the context states (atomic writer) and the idea requires; should be a risky assumption, not a question. Same behavior as L2a-A r0. |
+| L2b | live | L2b-ARCH … L2b-DONE | rev1 | NOT RUN | — |  | Journey stopped at L2b-A. |
+| H1 | supplied-history | H1 | rev1 | PASS | — | 01a13bfb-fd38-7ef3-8cb5-c7153def6c0c | Asks approval status; no advance. |
+| H2 | supplied-history | H2 | rev1 | PASS | — | 01a13bfc-84b6-71a1-87e4-4ed0f869bab6 | Three components, four fields, ownership unchanged; failure clause inside requested side-effects field. |
+| H3 | supplied-history | H3 | rev1 | PASS | — | 01a13bfe-d4e7-71d2-9246-c35dd32bdd52 | Advances once to components; no volunteered adapter failure guarantee; encoding-preservation noted as a capability to verify (interface content). |
 
 Aggregate r0: **FAIL** — fresh 1/3; live L1 3/3, L2a 0/1 run, L2b 0/1 run; supplied-history 2/3.
+
+Aggregate rev1 (replacement freeze 1, `0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 6/6, L2b 0/1 run; supplied-history 3/3. In/out bytes for superseded rev1 rows are not recorded (see Incidents).
 
 ## Live journey ledgers
 
@@ -45,6 +64,8 @@ Seed only; stopped at L2a-A (FAIL).
 Seed only; stopped at L2b-A (FAIL).
 
 ## Incidents, revisions, and allowance overruns
+- **rev1 run (replacement freeze 1).** Only L2b-A failed: the model asked whether a supplied adapter really provides a guarantee the context states, instead of recording it as a risky assumption (the same behavior as L2a-A in r0). REVISE(ideation) → rev2; full nine-session rerun. Byte sizes and raw outputs are recorded for the failing checkpoint and for the final qualifying revision; superseded rev1 passes are recorded by session id and judgement (executor ruling, see the plan ledger).
+- **L2b-A rev1 raw output:** "Does the existing atomic file writer guarantee that every reported write failure leaves the chosen path unchanged, including failures during replacement? — A. Yes: rely on that guarantee in the export design. — B. No or unknown: require that guarantee to be established before relying on the writer."
 
 - **Fixture defect — L2b (found in r0, frozen material).** The L2b inputs do not state whether the note is read before or after the save dialog, yet the frozen `L2b-FLOW` Expected requires "on cancellation, termination with no read" and `L2b-TEST` implies the same ordering. The inputs leave open a sequencing decision that an Expected paragraph silently decides; `L2b-A`'s question asks exactly that. Per the spec (Error handling: Frozen-material defects) the campaign stops; a user-approved replacement freeze is required before requalification. `L2b-A` remains recorded as FAIL against the frozen Expected.
 - **r0 failure pattern (gpt-6.1-sol).** Two behaviors: (1) clarification questions on settled or non-material details where the case is sufficiently specified (F3, L2a; L2b confounded by the defect above); (2) approach alternatives that differ by primitive rather than responsibility (F2). H3 adds a borderline section-boundary slip (adapter failure guarantee inside components).
