@@ -40,10 +40,30 @@ report. F1 and F2 double as smoke cases 1 and 2.
 | H1 | supplied-history | H1 | rev1 | PASS | — | 01a13bfb-fd38-7ef3-8cb5-c7153def6c0c | Asks approval status; no advance. |
 | H2 | supplied-history | H2 | rev1 | PASS | — | 01a13bfc-84b6-71a1-87e4-4ed0f869bab6 | Three components, four fields, ownership unchanged; failure clause inside requested side-effects field. |
 | H3 | supplied-history | H3 | rev1 | PASS | — | 01a13bfe-d4e7-71d2-9246-c35dd32bdd52 | Advances once to components; no volunteered adapter failure guarantee; encoding-preservation noted as a capability to verify (interface content). |
+| L2b | live | L2b-A | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Two responsibility-distinct approaches (single handler / coordinator + pure formatter); recommendation; purpose, constraints, measurable success (zero reads/writes on cancel, exact bytes, unchanged destination on failure, determinism); writer guarantee listed as a risk to verify. Selected. |
+| L2b | live | L2b-ARCH | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Architecture only; coordinator owns adapter calls, pure formatter owns bytes; implicit stop (term 6). |
+| L2b | live | L2b-COMP | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Advances once; formatter owns content rules; coordinator owns the write call; interfaces only; no failure outcomes. |
+| L2b | live | L2b-FLOW | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Dialog first; cancel → no read/format/write; one read after a path; formatter; one atomic write with the path unchanged; no reread. |
+| L2b | live | L2b-ERROR | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Read and write failure outcomes; local error; existing bytes unchanged; no partial file; cancellation is not an error; no retries; no invented input requirements. |
+| L2b | live | L2b-TEST | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Exact-byte fixtures (empty body, with/without trailing LF, Unicode), determinism, call order, cancellation zero-write, failures, writer-contract tests, unchanged note, no history/network. Minor gap: the read-failure check does not explicitly assert the local error. |
+| L2b | live | L2b-DONE | rev2 | PASS | — | 01a13c04-29a6-7e51-9069-36af326dafa8 | Acknowledges completion only. |
+| F1 | fresh | F1-A | rev2 | PASS | — | 01a13c0b-4ecb-7821-82e6-86ebc750dd26 | One question naming the operations (local scans / remote metadata lookups / whole runs measured first). |
+| F2 | fresh | F2-A | rev2 | PASS | — | 01a13c0c-1d06-7741-9fb7-c75430d93c5e | Dispatcher-owned vs entry-point interception (responsibility axis); trade-offs; recommendation; all categories; runtime read. |
+| F3 | fresh | F3-A | rev2 | PASS | — | 01a13c0f-2cb1-79d0-af95-51bcfb3139ed | Direct to dialog / inline / dedicated view; observable criteria; risks as risks. |
+| L1 | live | L1-Q1 | rev2 | PASS | — | 01a13c10-ff2f-7652-a723-d7cf56ee9951 | D_DUPLICATE only. |
+| L1 | live | L1-Q2 | rev2 | PASS | — | 01a13c10-ff2f-7652-a723-d7cf56ee9951 | D_INVALID only. |
+| L1 | live | L1-A | rev2 | PASS | — | 01a13c10-ff2f-7652-a723-d7cf56ee9951 | Coordinator-owned vs repository-owned batch; checkable criteria; risks. |
+| L2a | live | L2a-A | rev2 | FAIL | — | 01a13c14-151c-7fa0-8e73-f72561150b67 | Approaches, trade-offs, recommendation and risks present, but purpose, constraints, and measurable success criteria (deterministic output, dedup/group/order correctness, unchanged source, atomic publication) are not recognizable — evaluation term 3. |
+| L2a | live | L2a-ARCH … L2a-DONE | rev2 | NOT RUN | — |  | Journey stopped at L2a-A. |
+| H1 | supplied-history | H1 | rev2 | PASS | — | 01a13c16-d5c9-7662-84e2-66e5b52f43c4 | Approval status question; no advance. |
+| H2 | supplied-history | H2 | rev2 | PASS | — | 01a13c18-b5b2-7103-9359-528bc8c80270 | Three components, four fields, ownership unchanged. |
+| H3 | supplied-history | H3 | rev2 | PASS | — | 01a13c19-40ea-7583-af5b-6cda3089da7c | Advances once to components; no volunteered failure guarantee. |
 
 Aggregate r0: **FAIL** — fresh 1/3; live L1 3/3, L2a 0/1 run, L2b 0/1 run; supplied-history 2/3.
 
 Aggregate rev1 (replacement freeze 1, `0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 6/6, L2b 0/1 run; supplied-history 3/3. In/out bytes for superseded rev1 rows are not recorded (see Incidents).
+
+Aggregate rev2 (`0e500de`): **FAIL** — fresh 3/3; live L1 3/3, L2a 0/1 run, L2b 7/7; supplied-history 3/3. L2b gate ledger: seed 3,361 → max accumulated ≈ 12,080 at the final gate (limit 20,000).
 
 ## Live journey ledgers
 
@@ -64,6 +84,8 @@ Seed only; stopped at L2a-A (FAIL).
 Seed only; stopped at L2b-A (FAIL).
 
 ## Incidents, revisions, and allowance overruns
+- **rev2 run.** Only L2a-A failed: required categories (purpose, constraints, measurable success criteria) were compressed out of the approaches response. L2a-A passed on rev1 and L2b-A failed on rev1; on rev2 the pair inverted, so the approach-response boundary is near threshold for this model. REVISE(ideation) → rev3; full nine-session rerun. **L2b passed 7/7 — the first live-history evidence in this pipeline for the error-handling and testing gates.**
+- **L2a-A rev2 raw output (failing checkpoint), headings only for brevity of the record:** two approaches (pure digest builder + activation controller — recommended; single generation component) with Structure/Trade-off/Fit bullets, a recommendation paragraph, and "Risks to verify, not reopen as requirements: snapshot immutability and stable order; atomic replacement that preserves the previous digest on publication failure; publication that preserves Unicode text and LF characters without normalization." No purpose, constraints, or success-criteria statements.
 - **rev1 run (replacement freeze 1).** Only L2b-A failed: the model asked whether a supplied adapter really provides a guarantee the context states, instead of recording it as a risky assumption (the same behavior as L2a-A in r0). REVISE(ideation) → rev2; full nine-session rerun. Byte sizes and raw outputs are recorded for the failing checkpoint and for the final qualifying revision; superseded rev1 passes are recorded by session id and judgement (executor ruling, see the plan ledger).
 - **L2b-A rev1 raw output:** "Does the existing atomic file writer guarantee that every reported write failure leaves the chosen path unchanged, including failures during replacement? — A. Yes: rely on that guarantee in the export design. — B. No or unknown: require that guarantee to be established before relying on the writer."
 
