@@ -33,6 +33,13 @@ Four rules, each learned the hard way:
 - `wire_api = "responses"` is the only supported protocol; the deployment
   must expose `/v1/responses` (the `/openai/v1` base path, no
   `api-version` query needed).
+- One provider means **one resource**: every deployment the pipeline uses
+  — the three role defaults and any `--model` override or rollback target
+  — must live on the resource in `base_url`. New model versions can be
+  region-limited; if one is only offered elsewhere, you need a resource in
+  that region, its own key variable, and a repointed `base_url`/`env_key`.
+  Models left on the old resource then 404 ("The API deployment for this
+  resource does not exist") until the provider is pointed back.
 
 ## Version guidance — Azure needs 0.149.1 or newer
 

@@ -96,6 +96,10 @@ The baseline is authoritative; this overlay only tunes communication. Present ea
 Write in a calm, direct technical voice. Favor short, complete sentences with concrete verbs and clear referents. Keep related details close together so each entry reads as a coherent explanation rather than disconnected notes. Use parallel phrasing across entries for easy scanning. Prefer precise descriptions over dramatic adjectives or conversational asides. Compress verbal padding, not meaning; retain the distinctions that make the reasoning understandable.
 <!-- gpt-overlay:review:gpt-6.1-sol:end -->
 
+<!-- gpt-overlay:review:gpt-6.2-sol:begin -->
+Write for a maintainer scanning a merge queue. Use short, active sentences and parallel phrasing so entries are easy to scan and compare. Name the caller, operation, or state when a pronoun would be ambiguous. Use plain transitions to connect related details. Prefer precise verbs to emphatic adjectives, and cut filler before cutting detail the reader needs to understand the entry on its own. Trace the trigger through what the supplied code actually does; don't bridge a gap in that sequence with an unsupported runtime assumption. Say how likely the failure is rather than leaving the reader to infer it from the consequence or severity label.
+<!-- gpt-overlay:review:gpt-6.2-sol:end -->
+
 4. **Quality-gate the response.** Discard findings that are: restatements of
    the diff, pure style preferences, or provably wrong (verify suspicious
    claims against the actual code with Read/Grep before passing them on —

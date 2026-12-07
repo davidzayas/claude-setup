@@ -28,9 +28,13 @@ config files first).
    `docs/azure-openai-codex.md`; note the model value is your Azure
    DEPLOYMENT NAME, and the `gpt_model_alias:` registry in CLAUDE.md maps
    it to a prompt-overlay family if the names differ). The pipeline's
-   three GPT roles default to **`gpt-6.1-sol`** (CLAUDE.md "GPT model
+   three GPT roles default to **`gpt-6.2-sol`** (CLAUDE.md "GPT model
    routing"), so an Azure resource needs a deployment with exactly that
-   name — or an alias line mapping your deployment to `gpt-6.1-sol`.
+   name — or an alias line mapping your deployment to `gpt-6.2-sol`.
+   `gpt-6.2-sol` is offered only in East US, so the reference setup points
+   Codex at an East US resource (`ai-claude-codex-useast-resource`) with
+   its own key variable, `AZURE_OPENAI_API_KEY_EASTUS`; the older models
+   stay on the original resource under `AZURE_OPENAI_API_KEY`.
 3. **Codex MCP server** registered in Claude Code:
 
    ```bash
@@ -43,7 +47,7 @@ config files first).
 |---|---|---|
 | Binaries | `claude --version && codex --version` | Both CLIs present (Azure: 0.149.1+) |
 | Registration | `claude mcp get codex` | MCP server registered — handshake only |
-| Credentials | one trivial codex call from a Claude Code session (fully restart it first), `model: gpt-6.1-sol` | The whole chain, end to end, against the deployment the pipeline actually uses |
+| Credentials | one trivial codex call from a Claude Code session (fully restart it first), `model: gpt-6.2-sol` | The whole chain, end to end, against the deployment the pipeline actually uses |
 
 "Connected" does **not** prove credentials — the key is only checked at
 request time. MCP servers inherit their environment from session start, so
@@ -165,19 +169,20 @@ rejects malformed or duplicate entries.
 - If the codex MCP server is down, the pipeline **stops and tells you**
   rather than quietly substituting Claude for GPT's role — a Claude review
   of Claude's code is not a second opinion.
-- **Which GPT model.** All three roles run on `gpt-6.1-sol` since
-  2026-10-14. Each role's overlay was written by `gpt-6.1-sol` itself from
-  the role's baseline alone, then qualified against a frozen,
-  human-approved case set (`docs/prompt-smoke-2026-10-14-gpt-6.1-sol.md`,
-  `docs/prompt-smoke-2026-10-14-gpt-6.1-sol-ideation.md`). The
-  `gpt-6-astra` and `gpt-5.6-sol` overlays are kept: pass
-  `--model gpt-6-astra` to `/gpt-brainstorm` or `/adversarial-review` to
-  use it for one call, or restore the three `gpt_*_model:` lines in
-  CLAUDE.md together to roll back. Your user-level `~/.codex/config.toml`
-  default is independent of these role lines. Switching to a new model
-  means a new frozen case set, target-authored overlays, and a
-  qualification run — the 2026-10-14 spec and plan under
-  `docs/superpowers/` are the template.
+- **Which GPT model.** All three roles run on `gpt-6.2-sol` since
+  2026-12-07. Each role's overlay was written by `gpt-6.2-sol` itself from
+  the role's baseline alone, then qualified against the same frozen,
+  human-approved case set used for `gpt-6.1-sol`
+  (`docs/prompt-smoke-2026-12-07-gpt-6.2-sol.md`,
+  `docs/prompt-smoke-2026-12-07-gpt-6.2-sol-ideation.md`). The
+  `gpt-6.1-sol`, `gpt-6-astra`, and `gpt-5.6-sol` overlays are kept, but
+  those deployments live only on the original resource: to use one —
+  as a `--model` override or to roll back by restoring the three
+  `gpt_*_model:` lines in CLAUDE.md — also point `~/.codex/config.toml`'s
+  `base_url` and `env_key` back at that resource, or the call returns 404.
+  Switching to a new model means target-authored overlays qualified on a
+  frozen case set: the 2026-10-14 spec is the design; the 2026-12-07 plan
+  shows the lighter path that reuses the existing frozen cases.
 
 ## 4. When something breaks
 
