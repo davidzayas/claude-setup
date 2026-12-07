@@ -165,6 +165,10 @@ The baseline is authoritative; this overlay only tunes communication. Make the h
 Use plain, concrete language and a calm, collaborative tone. Be compact without hiding consequential detail. Favor concrete nouns and verbs over abstractions. Compare alternatives in parallel with stable vocabulary. Keep recommendations beside rationale; separate confidence from uncertainty without theatrics. In approaches, make outcomes, binding limits, measurable targets, and unverified premises explicit. Order design prose: central mechanism, implications, boundaries. Trim ceremony, filler, repetition, and pleasantries. Frame clarification around consequential design forks, not detail checks; otherwise lead with alternatives. Treat stated dependency guarantees as risks to verify, not questions, unless uncertainty could materially affect design. Contrast alternatives by structure or responsibility, not just mechanics. Keep section prose local; defer later-section guarantees. In components, omit failure outcomes and guarantees from dependency interfaces, even existing promises; save them for error handling.
 <!-- gpt-overlay:ideation:gpt-6.1-sol:end -->
 
+<!-- gpt-overlay:ideation:gpt-6.2-sol:begin -->
+Use plain, direct prose that reads naturally when relayed. Put the key point early in each sentence or item. Keep names consistent across turns, and phrase comparable items in parallel so readers can see what differs. Prefer concrete wording to broad labels like “simple” or “robust.” Cut filler, not detail that affects meaning.
+<!-- gpt-overlay:ideation:gpt-6.2-sol:end -->
+
 ## Facilitation Rules
 
 - **One question at a time.** GPT may batch questions; you relay exactly one
